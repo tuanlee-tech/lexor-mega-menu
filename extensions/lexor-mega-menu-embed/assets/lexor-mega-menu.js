@@ -196,10 +196,17 @@
                     "</h3>"
                   : "";
 
+              var nonButtonCount = visibleItems.filter(function (x) {
+                return x.type !== "button";
+              }).length;
+              var singleItemClass =
+                !isTextOnly && nonButtonCount === 1 ? " lmm-grid--single-item" : "";
+
               var gridClass = isTextOnly
                 ? "lmm-grid lmm-grid--text-only" + (inherit ? " collection-grid" : "")
                 : "lmm-grid lmm-grid-cols-" +
                   Math.max(1, Math.min(6, col.desktopCols || 1)) +
+                  singleItemClass +
                   (inherit
                     ? " collection-grid grid-cols-" +
                       Math.max(1, Math.min(6, col.desktopCols || 1))
@@ -384,7 +391,7 @@
                       ? ' style="background:' + escapeHtml(it.buttonBgColor) + '"'
                       : "";
                     return (
-                      '<div class="drawer-grid__item"><a href="' +
+                      '<div class="drawer-grid__item drawer-grid__item--button"><a href="' +
                       escapeHtml(it.url || "#") +
                       '" class="btn btn-viewall drawer-btn-viewall"' +
                       btnStyle +
@@ -441,6 +448,12 @@
               var dividerHtml =
                 cIdx < cols.length - 1 ? '<div class="drawer-divider"></div>' : "";
 
+              var nonButtonCount = items.filter(function (x) {
+                return x.type !== "button";
+              }).length;
+              var singleItemClass =
+                nonButtonCount === 1 ? " lmm-drawer-grid--single-item" : "";
+
               return (
                 '<div class="drawer-column drawer-column--' +
                 posClass +
@@ -452,6 +465,7 @@
                 mCols +
                 " drawer_grid-cols-" +
                 mCols +
+                singleItemClass +
                 '">' +
                 itemsHtml +
                 "</div></div></div>" +
