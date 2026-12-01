@@ -80,10 +80,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       .replace(/<script[^>]*googletagmanager[^>]*>[\s\S]*?<\/script>/gi, "")
       .replace(/<script[^>]*salesiq[^>]*>[\s\S]*?<\/script>/gi, "");
 
-    html = html.replace(
-      /<script[^>]*id="lexor-mega-menu-config"[^>]*>[\s\S]*?<\/script>/gi,
-      ""
-    );
+    html = html
+      .replace(
+        /<script[^>]*id="lexor-mega-menu-config"[^>]*>[\s\S]*?<\/script>/gi,
+        ""
+      )
+      .replace(/<link[^>]*lexor-mega-menu\.css[^>]*>/gi, "")
+      .replace(/<script[^>]*lexor-mega-menu\.js[^>]*>[\s\S]*?<\/script>/gi, "");
 
     const previewInjection = `
       <base href="${baseOrigin}/" />

@@ -13,7 +13,7 @@ interface RealStorefrontPreviewProps {
 
 // Persistent in-memory + sessionStorage cache so opening/switching editors does not re-fetch
 const clientHtmlCache = new Map<string, string>();
-const SESSION_CACHE_PREFIX = "lmm_preview_html_v1:";
+const SESSION_CACHE_PREFIX = "lmm_preview_html_v2:";
 
 function readCachedHtml(key: string): string | null {
   if (clientHtmlCache.has(key)) return clientHtmlCache.get(key) || null;
