@@ -81,6 +81,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       .replace(/<script[^>]*salesiq[^>]*>[\s\S]*?<\/script>/gi, "");
 
     html = html
+      .replace(/<style[^>]*id="lmm-anti-fouc"[^>]*>[\s\S]*?<\/style>/gi, "")
       .replace(
         /<script[^>]*id="lexor-mega-menu-config"[^>]*>[\s\S]*?<\/script>/gi,
         ""

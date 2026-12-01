@@ -574,6 +574,10 @@
     }
   }
 
+  function markReady() {
+    document.documentElement.classList.add("lmm-ready");
+  }
+
   function applyStyleSettings(menu) {
     var s = menu && menu.styleSettings;
     if (!s) return;
@@ -663,6 +667,8 @@
         }
       }
     }
+
+    markReady();
   }
 
   function init() {
@@ -691,19 +697,26 @@
       });
     });
 
-    if (!configEl) return;
+    if (!configEl) {
+      markReady();
+      return;
+    }
 
     var config;
     try {
       config = JSON.parse(configEl.textContent || "null");
     } catch (e) {
+      markReady();
       return;
     }
 
     var mode = configEl.dataset.mode || "active";
     var themeId = configEl.dataset.themeId || "";
     var activeMenu = mode === "override" ? config : pickActiveMenu(config, themeId);
-    if (!activeMenu) return;
+    if (!activeMenu) {
+      markReady();
+      return;
+    }
 
     mountAll(activeMenu, baseOpts);
   }

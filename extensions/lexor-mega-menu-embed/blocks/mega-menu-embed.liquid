@@ -15,6 +15,24 @@
 {%- endif -%}
 
 {%- if override_preset != blank or active_config != blank -%}
+  {%- assign desktop_sel = block.settings.desktop_selector | default: '.header__inline-menu' | strip -%}
+  {%- if desktop_sel == blank -%}
+    {%- assign desktop_sel = '.header__inline-menu' -%}
+  {%- endif -%}
+
+  <style id="lmm-anti-fouc">
+    html:not(.lmm-ready) {{ desktop_sel }}:not(.lmm-desktop-nav) {
+      visibility: hidden !important;
+    }
+  </style>
+  <noscript>
+    <style>
+      {{ desktop_sel }} {
+        visibility: visible !important;
+      }
+    </style>
+  </noscript>
+
   {{ 'lexor-mega-menu.css' | asset_url | stylesheet_tag }}
 
   <script
@@ -37,12 +55,17 @@
   </script>
 
   <script src="{{ 'lexor-mega-menu.js' | asset_url }}" defer></script>
+  <script>
+    setTimeout(function () {
+      document.documentElement.classList.add('lmm-ready');
+    }, 2000);
+  </script>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "Lexor Mega Menu",
-  "target": "body",
+  "target": "head",
   "settings": [
     {
       "type": "text",
