@@ -34,7 +34,7 @@ export function TabConfigPanel({ tab, onChange, onDelete }: TabConfigPanelProps)
     <BlockStack gap="400">
       <Card>
         <BlockStack gap="300">
-          <InlineStack align="space-between" blockAlign="center">
+          <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
             <Text as="h2" variant="headingMd">
               {t("tabConfigTitle")}: {tab.title || "(Untitled)"}
             </Text>
@@ -207,7 +207,7 @@ export function TabConfigPanel({ tab, onChange, onDelete }: TabConfigPanelProps)
       {tab.type === "dropdown" && (
         <Card>
           <BlockStack gap="300">
-            <InlineStack align="space-between" blockAlign="center">
+            <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
               <Text as="h3" variant="headingMd">
                 {t("dropdownHeading")}
               </Text>

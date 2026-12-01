@@ -193,6 +193,9 @@ export const dictionary = {
     // Live Preview
     previewTitle: "Live Storefront Preview",
     previewSubtitle: "Cached real storefront HTML/CSS with simultaneous Desktop & Mobile view (refreshes on Save).",
+    previewExpand: "Show preview",
+    previewCollapse: "Collapse",
+    previewCollapsedHint: "Preview is collapsed for easier editing on small screens. Tap \"Show preview\" when needed.",
     previewModeReal: "Real Storefront",
     previewModeMock: "Wireframe",
     previewThemeSelect: "Preview theme",
@@ -397,6 +400,9 @@ export const dictionary = {
     // Live Preview
     previewTitle: "Xem trước Storefront",
     previewSubtitle: "HTML/CSS thật đã được cache — hiển thị đồng thời Desktop & Mobile (tự làm mới khi Lưu).",
+    previewExpand: "Xem trước",
+    previewCollapse: "Thu gọn",
+    previewCollapsedHint: "Đã thu gọn xem trước để chỉnh sửa gọn hơn trên mobile. Bấm \"Xem trước\" khi cần kiểm tra giao diện.",
     previewModeReal: "Web thật",
     previewModeMock: "Khung mô phỏng",
     previewThemeSelect: "Đang xem trên Theme",

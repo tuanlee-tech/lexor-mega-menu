@@ -1,14 +1,19 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Badge,
   BlockStack,
   Button,
   Card,
+  Collapsible,
   InlineStack,
   Select,
   Text,
 } from "@shopify/polaris";
-import { ExternalIcon } from "@shopify/polaris-icons";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  ExternalIcon,
+} from "@shopify/polaris-icons";
 import type { MenuPreset, ShopifyThemeSummary } from "../../types/menu";
 import { useI18n } from "../../lib/i18n";
 import { RealStorefrontPreview } from "./RealStorefrontPreview";
@@ -37,6 +42,26 @@ export function LivePreviewPane({
     "";
 
   const [selectedThemeId, setSelectedThemeId] = useState<string>(defaultThemeId);
+  const [previewOpen, setPreviewOpen] = useState<boolean>(false);
+  const hasUserToggledRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const sync = (isMobile: boolean) => {
+      if (!hasUserToggledRef.current) {
+        setPreviewOpen(!isMobile);
+      }
+    };
+    sync(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => sync(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const handleTogglePreview = () => {
+    hasUserToggledRef.current = true;
+    setPreviewOpen((open) => !open);
+  };
 
   const currentThemeId = selectedThemeId || defaultThemeId;
   const currentTheme = themes.find((th) => th.numericId === currentThemeId);
@@ -63,48 +88,71 @@ export function LivePreviewPane({
               )}
             </InlineStack>
             <Text variant="bodySm" tone="subdued" as="p">
-              {t("previewSubtitle")}
+              {previewOpen ? t("previewSubtitle") : t("previewCollapsedHint")}
             </Text>
           </BlockStack>
 
-          <Button
-            size="slim"
-            url={externalPreviewUrl}
-            external
-            icon={ExternalIcon}
-          >
-            {t("previewOpenExternal")}
-          </Button>
+          <InlineStack gap="200" wrap>
+            <Button
+              size="slim"
+              icon={previewOpen ? ChevronUpIcon : ChevronDownIcon}
+              onClick={handleTogglePreview}
+              ariaExpanded={previewOpen}
+              ariaControls="lmm-live-preview-collapsible"
+            >
+              {previewOpen ? t("previewCollapse") : t("previewExpand")}
+            </Button>
+            {previewOpen && (
+              <Button
+                size="slim"
+                url={externalPreviewUrl}
+                external
+                icon={ExternalIcon}
+              >
+                {t("previewOpenExternal")}
+              </Button>
+            )}
+          </InlineStack>
         </InlineStack>
 
-        {themes.length > 0 && (
-          <Select
-            label={t("previewThemeSelect")}
-            labelInline
-            options={themes.map((th) => {
-              const roleLabel =
-                th.role === "MAIN" ? t("themeRoleLive") : t("themeRoleDraft");
-              const assignedMark = preset.assignedThemeIds?.includes(th.numericId)
-                ? ` ★ ${t("previewAssignedBadge")}`
-                : "";
-              return {
-                label: `${th.name} [${roleLabel}]${assignedMark}`,
-                value: th.numericId,
-              };
-            })}
-            value={currentThemeId}
-            onChange={setSelectedThemeId}
-          />
-        )}
+        <Collapsible
+          open={previewOpen}
+          id="lmm-live-preview-collapsible"
+          transition={{ duration: "200ms", timingFunction: "ease-in-out" }}
+        >
+          {previewOpen && (
+            <BlockStack gap="300">
+              {themes.length > 0 && (
+                <Select
+                  label={t("previewThemeSelect")}
+                  labelInline
+                  options={themes.map((th) => {
+                    const roleLabel =
+                      th.role === "MAIN" ? t("themeRoleLive") : t("themeRoleDraft");
+                    const assignedMark = preset.assignedThemeIds?.includes(th.numericId)
+                      ? ` ★ ${t("previewAssignedBadge")}`
+                      : "";
+                    return {
+                      label: `${th.name} [${roleLabel}]${assignedMark}`,
+                      value: th.numericId,
+                    };
+                  })}
+                  value={currentThemeId}
+                  onChange={setSelectedThemeId}
+                />
+              )}
 
-        <RealStorefrontPreview
-          preset={preset}
-          activeTabId={activeTabId}
-          themeNumericId={currentThemeId}
-          themeLabel={currentThemeLabel}
-          storefrontUrl={storefrontUrl}
-          saveVersion={saveVersion}
-        />
+              <RealStorefrontPreview
+                preset={preset}
+                activeTabId={activeTabId}
+                themeNumericId={currentThemeId}
+                themeLabel={currentThemeLabel}
+                storefrontUrl={storefrontUrl}
+                saveVersion={saveVersion}
+              />
+            </BlockStack>
+          )}
+        </Collapsible>
       </BlockStack>
     </Card>
   );

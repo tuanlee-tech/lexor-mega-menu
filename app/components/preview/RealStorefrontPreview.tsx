@@ -79,6 +79,7 @@ export function RealStorefrontPreview({
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [desktopScale, setDesktopScale] = useState(0.45);
+  const [stageWidth, setStageWidth] = useState(520);
   const [manualReloadTick, setManualReloadTick] = useState(0);
   const [mobileState, setMobileState] = useState<"corner" | "expanded" | "minimized">("corner");
 
@@ -89,7 +90,10 @@ export function RealStorefrontPreview({
   useEffect(() => {
     const updateScale = () => {
       if (!stageRef.current) return;
-      const innerWidth = Math.max(360, stageRef.current.clientWidth);
+      const measured = stageRef.current.clientWidth;
+      if (!measured) return;
+      const innerWidth = Math.max(200, measured);
+      setStageWidth(innerWidth);
       setDesktopScale(Math.min(1, innerWidth / 1440));
     };
     updateScale();
@@ -239,14 +243,17 @@ export function RealStorefrontPreview({
 
   const cleanHost = storefrontUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-  // Ensure desktop frame always renders tall enough (~460px+ scaled) so mega menu + hero show clearly
-  const desktopViewportH = Math.max(960, Math.round(460 / Math.max(0.25, desktopScale)));
+  // Ensure desktop frame always renders tall enough (~460px+ scaled, 320px on narrow screens)
+  const targetDesktopH = stageWidth < 420 ? 320 : 460;
+  const desktopViewportH = Math.max(960, Math.round(targetDesktopH / Math.max(0.18, desktopScale)));
   const scaledDesktopH = Math.round(desktopViewportH * desktopScale);
 
   // Mobile iPhone Titanium overlay dimensions (light corner overlay by default, expandable on click)
-  const mobileScale = mobileState === "expanded" ? 0.6 : 0.39;
   const mobileNativeW = 390;
   const mobileNativeH = 800;
+  const rawMobileScale = mobileState === "expanded" ? 0.6 : 0.39;
+  const maxMobileScale = Math.max(0.28, (stageWidth - 40) / mobileNativeW);
+  const mobileScale = Math.min(rawMobileScale, maxMobileScale);
   const mobileFrameW = Math.round(mobileNativeW * mobileScale);
   const mobileFrameH = Math.round(mobileNativeH * mobileScale);
 
@@ -262,6 +269,9 @@ export function RealStorefrontPreview({
         minHeight: `${stageMinHeight}px`,
         padding: "14px 14px 18px",
         borderRadius: "16px",
+        overflow: "hidden",
+        maxWidth: "100%",
+        boxSizing: "border-box",
         background:
           "radial-gradient(120% 90% at 15% 0%, #1E293B 0%, #0F172A 58%, #090D16 100%)",
         boxShadow:
@@ -341,6 +351,7 @@ export function RealStorefrontPreview({
           <div
             style={{
               flex: 1,
+              minWidth: 0,
               maxWidth: "380px",
               margin: "0 auto",
               height: "22px",
@@ -415,6 +426,7 @@ export function RealStorefrontPreview({
               fontWeight: 600,
               letterSpacing: "0.03em",
               userSelect: "none",
+              flexShrink: 0,
             }}
           >
             1440px

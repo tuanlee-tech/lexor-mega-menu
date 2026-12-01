@@ -185,20 +185,13 @@ export function MenuEditorWorkspace({
   };
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(420px, 1.05fr) minmax(420px, 0.95fr)",
-        gap: "16px",
-        alignItems: "start",
-      }}
-    >
+    <div className="lmm-editor-grid">
       {/* LEFT PANE: Visual Builder */}
       <BlockStack gap="400">
         {/* Preset Settings */}
         <Card>
           <BlockStack gap="300">
-            <InlineStack align="space-between" blockAlign="center" wrap>
+            <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
               <InlineStack gap="200" blockAlign="center">
                 <Text as="h2" variant="headingMd">
                   {t("editorPresetInfo")}
@@ -207,7 +200,7 @@ export function MenuEditorWorkspace({
                   <Badge tone="attention">{t("badgeDefault")}</Badge>
                 )}
               </InlineStack>
-              <InlineStack gap="200">
+              <InlineStack gap="200" wrap>
                 <Button
                   size="slim"
                   icon={PaintBrushFlatIcon}
@@ -257,30 +250,28 @@ export function MenuEditorWorkspace({
                           preset.assignedThemeIds?.includes(th.numericId)
                         );
                         return (
-                          <InlineStack
-                            key={th.id}
-                            align="space-between"
-                            blockAlign="center"
-                          >
-                            <Checkbox
-                              label={th.name}
-                              checked={checked}
-                              onChange={(nextChecked) => {
-                                const cur = new Set(preset.assignedThemeIds || []);
-                                if (nextChecked) cur.add(th.numericId);
-                                else cur.delete(th.numericId);
-                                onChange({
-                                  ...preset,
-                                  assignedThemeIds: Array.from(cur),
-                                });
-                              }}
-                            />
+                          <div key={th.id} className="lmm-theme-row">
+                            <div className="lmm-theme-row__check">
+                              <Checkbox
+                                label={th.name}
+                                checked={checked}
+                                onChange={(nextChecked) => {
+                                  const cur = new Set(preset.assignedThemeIds || []);
+                                  if (nextChecked) cur.add(th.numericId);
+                                  else cur.delete(th.numericId);
+                                  onChange({
+                                    ...preset,
+                                    assignedThemeIds: Array.from(cur),
+                                  });
+                                }}
+                              />
+                            </div>
                             <Badge tone={th.role === "MAIN" ? "success" : "info"}>
                               {th.role === "MAIN"
                                 ? t("themeRoleLive")
                                 : t("themeRoleDraft")}
                             </Badge>
-                          </InlineStack>
+                          </div>
                         );
                       })}
                     </BlockStack>
@@ -344,7 +335,7 @@ export function MenuEditorWorkspace({
         {/* Top-level Tabs Bar (Sortable) */}
         <Card>
           <BlockStack gap="300">
-            <InlineStack align="space-between" blockAlign="center" wrap>
+            <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
               <BlockStack gap="050">
                 <Text as="h2" variant="headingMd">
                   {t("editorHeaderTabs")} ({preset.items.length})
@@ -425,7 +416,7 @@ export function MenuEditorWorkspace({
       </BlockStack>
 
       {/* RIGHT PANE: Sticky Live Preview */}
-      <div style={{ position: "sticky", top: "16px" }}>
+      <div className="lmm-editor-preview-pane">
         <LivePreviewPane
           preset={preset}
           activeTabId={selectedTab?.id || null}

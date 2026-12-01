@@ -76,12 +76,17 @@ function SortableItemRow({
         borderRadius="200"
         background="bg-surface"
       >
-        <InlineStack align="space-between" blockAlign="center" gap="200" wrap={false}>
-          <InlineStack gap="200" blockAlign="center" wrap={false}>
+        <div className="lmm-item-row">
+          <div className="lmm-item-row__main">
             <div
               {...attributes}
               {...listeners}
-              style={{ cursor: "grab", display: "flex", alignItems: "center" }}
+              style={{
+                cursor: "grab",
+                display: "flex",
+                alignItems: "center",
+                flexShrink: 0,
+              }}
             >
               <DragHandleIcon width={18} height={18} />
             </div>
@@ -97,6 +102,7 @@ function SortableItemRow({
                   borderRadius: "4px",
                   border: "1px solid #E1E3E5",
                   background: "#FFF",
+                  flexShrink: 0,
                 }}
               />
             ) : (
@@ -112,6 +118,7 @@ function SortableItemRow({
                   justifyContent: "center",
                   fontSize: "10px",
                   fontWeight: 600,
+                  flexShrink: 0,
                 }}
               >
                 {item.type === "button"
@@ -122,31 +129,33 @@ function SortableItemRow({
               </div>
             )}
 
-            <BlockStack gap="050">
-              <InlineStack gap="100" blockAlign="center" wrap>
-                <Text as="span" variant="bodySm" fontWeight="semibold">
-                  {item.title || "(Untitled)"}
+            <div className="lmm-item-row__meta">
+              <BlockStack gap="050">
+                <InlineStack gap="100" blockAlign="center" wrap>
+                  <Text as="span" variant="bodySm" fontWeight="semibold">
+                    {item.title || "(Untitled)"}
+                  </Text>
+                  <Badge size="small">{item.type}</Badge>
+                  {item.visibility !== "all" && (
+                    <Badge size="small" tone="info">
+                      {item.visibility}
+                    </Badge>
+                  )}
+                  {item.schedule?.enabled && (
+                    <Badge size="small" tone="attention">
+                      {t("badgeScheduled")}
+                    </Badge>
+                  )}
+                </InlineStack>
+                <Text as="span" variant="bodyXs" tone="subdued">
+                  {item.url || "/"}
+                  {item.btnText ? ` • "${item.btnText}"` : ""}
                 </Text>
-                <Badge size="small">{item.type}</Badge>
-                {item.visibility !== "all" && (
-                  <Badge size="small" tone="info">
-                    {item.visibility}
-                  </Badge>
-                )}
-                {item.schedule?.enabled && (
-                  <Badge size="small" tone="attention">
-                    {t("badgeScheduled")}
-                  </Badge>
-                )}
-              </InlineStack>
-              <Text as="span" variant="bodyXs" tone="subdued">
-                {item.url || "/"}
-                {item.btnText ? ` • "${item.btnText}"` : ""}
-              </Text>
-            </BlockStack>
-          </InlineStack>
+              </BlockStack>
+            </div>
+          </div>
 
-          <InlineStack gap="100" wrap={false}>
+          <div className="lmm-item-row__actions">
             <Button
               size="slim"
               icon={EditIcon}
@@ -160,8 +169,8 @@ function SortableItemRow({
               onClick={onDelete}
               accessibilityLabel={t("delete")}
             />
-          </InlineStack>
-        </InlineStack>
+          </div>
+        </div>
       </Box>
     </div>
   );
@@ -211,7 +220,7 @@ function SortableColumnCard({
     >
       <Card>
         <BlockStack gap="300">
-          <InlineStack align="space-between" blockAlign="center" wrap>
+          <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
             <InlineStack gap="200" blockAlign="center" wrap>
               <div
                 {...attributes}
@@ -416,7 +425,7 @@ export function MegaColumnsEditor({
 
   return (
     <BlockStack gap="300">
-      <InlineStack align="space-between" blockAlign="center">
+      <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
         <Text as="h3" variant="headingMd">
           {t("columnsTitle")} ({columns.length})
         </Text>
